@@ -1,6 +1,7 @@
 import Hero from '../components/Hero';
 import ServiceCard from '../components/ServiceCard';
 import SEO from '../components/SEO';
+import MarketInsightsWidget from '../components/MarketInsightsWidget';
 import Link from 'next/link';
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
     <>
       <SEO title="Home" />
       <Hero />
+      <MarketInsightsWidget />
 
       <div className="max-w-6xl mx-auto px-6 py-12">
         {/* Our Services */}

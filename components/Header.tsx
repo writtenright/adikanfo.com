@@ -10,13 +10,17 @@ export default function Header() {
         </Link>
 
         {/* Navigation */}
-        <nav className="space-x-4">
+        <nav className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm">
           <Link href="/about" className="hover:underline">
             About
           </Link>
 
           <Link href="/operations" className="hover:underline">
             Operations
+          </Link>
+
+          <Link href="/market-insights" className="hover:underline">
+            Market Insights
           </Link>
 
           <Link href="/farmers/register" className="hover:underline">
@@ -34,7 +38,7 @@ export default function Header() {
           {/* Contact button */}
           <Link
             href="/contact"
-            className="ml-4 px-3 py-2 bg-cocoa text-white rounded hover:bg-cocoa/90 transition"
+            className="px-3 py-2 bg-cocoa text-white rounded hover:bg-cocoa/90 transition"
           >
             Contact
           </Link>
