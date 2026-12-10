@@ -9,13 +9,20 @@ import {
   YAxis,
 } from 'recharts';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, LineChart } from 'lucide-react';
-import { formatMt, formatUsdMt, marketKpis, monthlyCocoaPrices } from '../data/marketInsightsData';
+import {
+  formatGhs,
+  formatMt,
+  ghanaFarmGatePricePerBagGhs,
+  ghanaFarmGatePricePerTonneGhs,
+  marketKpis,
+  monthlyCocoaPrices,
+} from '../data/marketInsightsData';
 
 const sparkData = monthlyCocoaPrices.map((p) => ({ label: p.shortLabel, price: p.price }));
 
 export function MarketInsightsWidget({ compact = false }: { compact?: boolean }) {
   const sparkFillId = useId().replace(/:/g, '');
-  const { globalCocoaUsdPerMt, ghanaProductionMt, adikanfoAnnualPurchasesMt, exportVolumeMt, priceChangePct, trendUp } = marketKpis;
+  const { ghanaProductionMt, adikanfoAnnualPurchasesMt, exportVolumeMt, priceChangePct, trendUp } = marketKpis;
   const TrendIcon = trendUp ? ArrowUpRight : ArrowDownRight;
 
   return (
@@ -67,10 +74,11 @@ export function MarketInsightsWidget({ compact = false }: { compact?: boolean })
                     : 'text-3xl sm:text-4xl font-medium tabular-nums text-white tracking-tight'
                 }
               >
-                {formatUsdMt(globalCocoaUsdPerMt)}
+                {formatGhs(ghanaFarmGatePricePerBagGhs)}
               </p>
               <p className={compact ? 'text-xs text-white/65 mt-1' : 'text-sm text-white/65 mt-1'}>
-                per bag of cocoa (As at August 2026)
+                per 64kg bag · {formatGhs(ghanaFarmGatePricePerTonneGhs)} per tonne
+                <span className="block">From September 25, 2026 · 2026/27 crop season</span>
               </p>
             </div>
             <div
@@ -96,7 +104,7 @@ export function MarketInsightsWidget({ compact = false }: { compact?: boolean })
                         <div className="rounded-md border border-cocoa-200 bg-card px-2 py-1 text-xs shadow-lg">
                           <span className="text-cocoa-600">{payload[0].payload.label}</span>
                           <span className="ml-2 font-mono font-medium text-cocoa-900">
-                            {formatUsdMt(Number(payload[0].value))}
+                            {formatGhs(Number(payload[0].value))}
                           </span>
                         </div>
                       ) : null

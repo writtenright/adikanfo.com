@@ -15,9 +15,11 @@ import { Download, FileDown, FileText, Globe2, Newspaper, Package, Percent, Spro
 import { Link } from 'react-router';
 import { Button } from './ui/button';
 import {
+  formatGhs,
   formatMt,
-  formatUsdMt,
   industryNews,
+  ghanaFarmGatePricePerBagGhs,
+  ghanaFarmGatePricePerTonneGhs,
   marketKpis,
   monthlyCocoaPrices,
   topRegionProduction,
@@ -128,7 +130,7 @@ function PriceTooltip({
   return (
     <div className="rounded-lg border border-cocoa-200 bg-card px-3 py-2 text-xs shadow-xl">
       <p className="font-medium text-cocoa-900">{m}</p>
-      <p className="font-mono text-cocoa-800">{formatUsdMt(v)} / MT</p>
+      <p className="font-mono text-cocoa-800">{formatGhs(v)} / MT</p>
     </div>
   );
 }
@@ -147,7 +149,7 @@ function ProducerPriceTooltip({
   return (
     <div className="rounded-lg border border-cocoa-200 bg-card px-3 py-2 text-xs shadow-xl">
       <p className="font-medium text-cocoa-900">{m}</p>
-      <p className="font-mono text-cocoa-800">{formatUsdMt(v)} / 64kg bag</p>
+      <p className="font-mono text-cocoa-800">{formatGhs(v)} / 64kg bag</p>
     </div>
   );
 }
@@ -172,7 +174,7 @@ function RegionTooltip({
 }
 
 export function MarketInsights() {
-  const { globalCocoaUsdPerMt, ghanaProductionMt, adikanfoAnnualPurchasesMt, exportVolumeMt, priceChangePct, trendUp } = marketKpis;
+  const { ghanaProductionMt, adikanfoAnnualPurchasesMt, exportVolumeMt, priceChangePct, trendUp } = marketKpis;
   const changeLabel = `${trendUp ? '+' : ''}${priceChangePct}% vs prior month`;
 
   return (
@@ -218,8 +220,8 @@ export function MarketInsights() {
             <MetricCard
               icon={Globe2}
               label="Farm gate price"
-              value={formatUsdMt(globalCocoaUsdPerMt)}
-              sub="Per bag of 64kg"
+              value={formatGhs(ghanaFarmGatePricePerBagGhs)}
+              sub={`${formatGhs(ghanaFarmGatePricePerTonneGhs)} per tonne · from 25 September 2026`}
             />
             <MetricCard
               icon={Sprout}
@@ -265,25 +267,27 @@ export function MarketInsights() {
               </div>
               <div>
                 <h2 className="text-xl md:text-2xl font-medium text-cocoa-900">Producer price trend</h2>
-                <p className="mt-1 text-sm text-cocoa-600">Last twelve months — GH₵ per 64kg bag</p>
+                <p className="mt-1 text-sm text-cocoa-600">
+                  2025/26 and 2026/27 crop seasons — GH¢ per 64kg bag
+                </p>
               </div>
             </div>
             <div
               className="h-[280px] w-full sm:h-[320px]"
               role="img"
-              aria-label="Line chart of Ghana cocoa producer price for the 2025/2026 crop year"
+              aria-label="Line chart of Ghana cocoa farm gate prices from August 2025 to December 2026"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={monthlyCocoaPrices} margin={{ top: 8, right: 12, left: 4, bottom: 8 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgb(196 181 168 / 0.5)" />
                   <XAxis dataKey="shortLabel" tick={{ fill: '#5c4a3f', fontSize: 12 }} axisLine={false} tickLine={false} />
                   <YAxis
-                    width={86}
+                    width={110}
                     tick={{ fill: '#5c4a3f', fontSize: 11 }}
                     axisLine={false}
                     tickLine={false}
-                    tickFormatter={(v) => formatUsdMt(Number(v))}
-                    domain={[2400, 3200]}
+                    tickFormatter={(v) => formatGhs(Number(v))}
+                    domain={[2500, 3800]}
                   />
                   <Tooltip content={<ProducerPriceTooltip />} />
                   <Line
@@ -297,6 +301,9 @@ export function MarketInsights() {
                 </LineChart>
               </ResponsiveContainer>
             </div>
+            <p className="mt-2 text-xs text-cocoa-600">
+              September 2026 price changed from {formatGhs(2_587)} to {formatGhs(ghanaFarmGatePricePerBagGhs)} on September 25.
+            </p>
           </motion.div>
 
           <motion.div

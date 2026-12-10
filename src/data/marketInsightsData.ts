@@ -23,47 +23,28 @@ const regionRng = createRng(SEED + 1);
 
 export type MonthlyPrice = { month: string; shortLabel: string; price: number };
 
-/** Last 12 months ending April 2026 (site reference date). */
-const MONTH_LABELS: { full: string; short: string }[] = [
-  { full: 'May 2025', short: 'May' },
-  { full: 'Jun 2025', short: 'Jun' },
-  { full: 'Jul 2025', short: 'Jul' },
-  { full: 'Aug 2025', short: 'Aug' },
-  { full: 'Sep 2025', short: 'Sep' },
-  { full: 'Oct 2025', short: 'Oct' },
-  { full: 'Nov 2025', short: 'Nov' },
-  { full: 'Dec 2025', short: 'Dec' },
-  { full: 'Jan 2026', short: 'Jan' },
-  { full: 'Feb 2026', short: 'Feb' },
-  { full: 'Mar 2026', short: 'Mar' },
-  { full: 'Apr 2026', short: 'Apr' },
-];
+export const ghanaFarmGatePricePerBagGhs = 2_650;
+export const ghanaFarmGatePricePerTonneGhs = 42_400;
 
-function buildMonthlyPrices(): MonthlyPrice[] {
-  const min = 2400;
-  const max = 3200;
-  let v = 2750 + (priceRng() - 0.5) * 280;
-  return MONTH_LABELS.map(({ full, short }) => {
-    v += (priceRng() - 0.5) * 220;
-    v = Math.min(max, Math.max(min, v));
-    return { month: full, shortLabel: short, price: Math.round(v) };
-  });
-}
-
-// export const monthlyCocoaPrices = buildMonthlyPrices();
 export const monthlyCocoaPrices: MonthlyPrice[] = [
-  { month: 'May 2025', shortLabel: 'May', price: 3100 },
-  { month: 'Jun 2025', shortLabel: 'Jun', price: 3100 },
-  { month: 'Jul 2025', shortLabel: 'Jul', price: 3100 },
-  { month: 'Aug 2025', shortLabel: 'Aug', price: 3228 },
-  { month: 'Sep 2025', shortLabel: 'Sep', price: 3228 },
-  { month: 'Oct 2025', shortLabel: 'Oct', price: 3625 },
-  { month: 'Nov 2025', shortLabel: 'Nov', price: 3625 },
-  { month: 'Dec 2025', shortLabel: 'Dec', price: 3625 },
-  { month: 'Jan 2026', shortLabel: 'Jan', price: 3625 },
-  { month: 'Feb 2026', shortLabel: 'Feb', price: 2587 },
-  { month: 'Mar 2026', shortLabel: 'Mar', price: 2587 },
-  { month: 'Apr 2026', shortLabel: 'Apr', price: 2587 },
+  { month: 'August 2025', shortLabel: "Aug '25", price: 3_228.75 },
+  { month: 'September 2025', shortLabel: "Sep '25", price: 3_228.75 },
+  { month: 'October 2025', shortLabel: "Oct '25", price: 3_625 },
+  { month: 'November 2025', shortLabel: "Nov '25", price: 3_625 },
+  { month: 'December 2025', shortLabel: "Dec '25", price: 3_625 },
+  { month: 'January 2026', shortLabel: "Jan '26", price: 3_625 },
+  { month: 'February 2026', shortLabel: "Feb '26", price: 2_587 },
+  { month: 'March 2026', shortLabel: "Mar '26", price: 2_587 },
+  { month: 'April 2026', shortLabel: "Apr '26", price: 2_587 },
+  { month: 'May 2026', shortLabel: "May '26", price: 2_587 },
+  { month: 'June 2026', shortLabel: "Jun '26", price: 2_587 },
+  { month: 'July 2026', shortLabel: "Jul '26", price: 2_587 },
+  { month: 'August 2026', shortLabel: "Aug '26", price: 2_587 },
+  { month: 'September 1–24, 2026', shortLabel: 'Sep 1–24', price: 2_587 },
+  { month: 'September 25, 2026', shortLabel: 'Sep 25', price: ghanaFarmGatePricePerBagGhs },
+  { month: 'October 2026', shortLabel: "Oct '26", price: ghanaFarmGatePricePerBagGhs },
+  { month: 'November 2026', shortLabel: "Nov '26", price: ghanaFarmGatePricePerBagGhs },
+  { month: 'December 2026', shortLabel: "Dec '26", price: ghanaFarmGatePricePerBagGhs },
 ];
 
 export type RegionProduction = { region: string; volumeMt: number };
@@ -100,7 +81,8 @@ export const adikanfoAnnualPurchasesMt = 120000;
 export const exportVolumeMt = 520000;
 
 export const marketKpis = {
-  globalCocoaUsdPerMt: lastPrice,
+  ghanaFarmGatePricePerBagGhs,
+  ghanaFarmGatePricePerTonneGhs,
   ghanaProductionMt,
   adikanfoAnnualPurchasesMt,
   exportVolumeMt,
@@ -146,12 +128,11 @@ export const industryNews: IndustryNewsItem[] = [
   },
 ];
 
-export function formatUsdMt(n: number) {
-  return new Intl.NumberFormat('en-GH', {
-    style: 'currency',
-    currency: 'GHS',
-    maximumFractionDigits: 0,
-  }).format(n);
+export function formatGhs(n: number) {
+  return `GH¢${new Intl.NumberFormat('en-GH', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(n)}`;
 }
 
 export function formatMt(n: number) {
